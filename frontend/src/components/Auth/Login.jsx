@@ -16,21 +16,16 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      // 1. Отправляем логин, получаем токены
       const response = await api.post('/auth/login', form);
       const { accessToken, refreshToken } = response.data;
 
-      // 2. Сохраняем токены в localStorage, чтобы запрос /me был авторизован
       localStorage.setItem('accessToken', accessToken);
       localStorage.setItem('refreshToken', refreshToken);
 
-      // 3. Получаем данные пользователя
       const userResponse = await api.get('/auth/me');
       
-      // 4. Сохраняем пользователя в контекст (функция login также сохранит токены, но это не страшно)
       login(accessToken, refreshToken, userResponse.data);
       
-      // 5. Перенаправляем на список товаров
       navigate('/products');
     } catch (err) {
       setError(err.response?.data?.error || 'Ошибка входа');

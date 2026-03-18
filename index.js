@@ -29,9 +29,9 @@ const swaggerOptions = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'API с refresh-токенами и RBAC',
+      title: 'API',
       version: '1.0.0',
-      description: 'Сервер с регистрацией, логином (access + refresh), CRUD товаров и управлением пользователями',
+      description: 'Сервер',
     },
     servers: [{ url: `http://localhost:${port}` }],
     components: {
@@ -760,7 +760,6 @@ app.delete('/api/products/:id', authMiddleware, roleMiddleware(['admin']), (req,
   res.status(204).send();
 });
 
-// Создание тестовых пользователей при запуске
 (async () => {
   if (!users.find(u => u.email === 'admin@example.com')) {
     users.push({
